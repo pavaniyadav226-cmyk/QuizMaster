@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master | Placement Challenge</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="brand">quiz<span>master.</span></a>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#leaderboard" onclick="showLeaderboard()">Leaderboard</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HOME PAGE -->
+    <section id="homePage" class="page">
+        <div class="hero">
+            <p class="eyebrow">THINK SMART. COMPETE. GET PLACEMENT READY.</p>
+            <h1>Your next step<br>starts <span>here.</span></h1>
+            <p class="hero-description">
+                Challenge your coding, aptitude and computer science
+                knowledge with placement-focused questions.
+                Are you ready?
+            </p>
+            <button class="primary-btn" onclick="showRegistration()">
+                Join the challenge →
+            </button>
+        </div>
+
+        <div class="category-heading" id="categorySection">
+            <div>
+                <p class="eyebrow">CHOOSE YOUR TEST</p>
+                <h2>Pick your challenge</h2>
+            </div>
+        </div>
+
+        <div class="category-grid">
+
+            <article class="category-card">
+                <span class="category-number">01</span>
+                <div class="category-icon">⌘</div>
+                <h3>Python & Coding</h3>
+                <p>Test your programming, output prediction and coding logic.</p>
+                <span class="category-note">10 questions · Intermediate–Advanced</span>
+            </article>
+
+            <article class="category-card">
+                <span class="category-number">02</span>
+                <div class="category-icon">✳</div>
+                <h3>Quantitative Aptitude</h3>
+                <p>Challenge your mathematical ability and logical reasoning.</p>
+                <span class="category-note">10 questions · Placement level</span>
+            </article>
+
+            <article class="category-card">
+                <span class="category-number">03</span>
+                <div class="category-icon">⌘</div>
+                <h3>Core Computer Science</h3>
+                <p>Explore DSA, DBMS, operating systems and networking.</p>
+                <span class="category-note">10 questions · Technical level</span>
+            </article>
+
+        </div>
+
+        <div class="registration-area" id="registrationArea">
+            <p class="eyebrow">BEFORE WE BEGIN</p>
+            <h2>Let's get to know you.</h2>
+            <p>Your name will appear on the competition leaderboard.</p>
+
+            <form id="registrationForm">
+                <label for="participantName">Your name</label>
+                <input id="participantName" type="text"
+                       placeholder="Enter your name" maxlength="80" required>
+
+                <label for="participantUsername">Choose a username</label>
+                <input id="participantUsername" type="text"
+                       placeholder="e.g. pavani_25" maxlength="30" required>
+
+                <p id="registrationMessage" class="message"></p>
+
+                <button class="primary-btn" type="submit">
+                    Continue →
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- QUIZ PAGE -->
+    <section id="quizPage" class="page hidden">
+        <div class="quiz-container">
+
+            <div class="quiz-top">
+                <button class="text-btn" onclick="goHome()">← Home</button>
+                <span id="quizCategory"></span>
+            </div>
+
+            <div class="quiz-progress">
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+
+                <div class="quiz-meta">
+                    <span id="questionCount">Question 1 of 10</span>
+                    <span id="timer">15 seconds</span>
+                </div>
+            </div>
+
+            <div class="question-area">
+                <p class="eyebrow">PLACEMENT CHALLENGE</p>
+                <h2 id="questionText"></h2>
+                <div id="optionsContainer" class="options-container"></div>
+            </div>
+
+            <button id="nextButton" class="primary-btn"
+                    onclick="moveNext()" disabled>
+                Next question →
+            </button>
+
+        </div>
+    </section>
+
+    <!-- RESULTS PAGE -->
+    <section id="resultsPage" class="page hidden">
+        <div class="results-container">
+
+            <p class="eyebrow">CHALLENGE COMPLETED</p>
+            <h1>Well played!</h1>
+            <p id="resultName"></p>
+
+            <div class="score-circle">
+                <strong id="finalScore">0/10</strong>
+                <span>Your score</span>
+            </div>
+
+            <h2 id="resultMessage"></h2>
+            <p id="percentageText"></p>
+
+            <div id="reviewContainer"></div>
+
+            <button class="primary-btn" onclick="showLeaderboard()">
+                See the leaderboard →
+            </button>
+
+        </div>
+    </section>
+
+    <!-- LEADERBOARD PAGE -->
+    <section id="leaderboardPage" class="page hidden">
+        <div class="leaderboard-container">
+
+            <p class="eyebrow">A LITTLE FRIENDLY COMPETITION</p>
+            <h1>The leaderboard.</h1>
+            <p>Every point counts. Here's how everyone did.</p>
+
+            <div id="leaderboardContent">
+                Loading results...
+            </div>
+
+            <button class="text-btn" onclick="goHome()">
+                ← Back home
+            </button>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Made with curiosity and a little competition.</p>
+    <p>© 2026 Quiz Master</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
