@@ -18,71 +18,72 @@ DATABASE = "quizmaster.db"
 # QUIZ QUESTIONS
 # --------------------------------------------------
 
+
 QUIZZES = {
     "python": [
         {
             "id": 1,
-            "question": "What will be the output?\n\nx = [1, 2, 3]\ny = x\nx.append(4)\nprint(y)",
-            "options": ["[1, 2, 3]", "[1, 2, 3, 4]", "[4]", "Error"],
+            "question": "What is the output of the following code? print(2 ** 3 ** 2)",
+            "options": ["64", "512", "256", "36"],
             "answer": 1
         },
         {
             "id": 2,
-            "question": "What will this code print?\n\ndef add(item, items=[]):\n    items.append(item)\n    return items\n\nprint(add(1))\nprint(add(2))",
-            "options": ["[1] then [2]", "[1] then [1, 2]", "[1] then [2, 1]", "Error"],
-            "answer": 1
+            "question": "Which method removes and returns the last element from a Python list?",
+            "options": ["remove()", "delete()", "pop()", "clear()"],
+            "answer": 2
         },
         {
             "id": 3,
-            "question": "Which of the following cannot be used as a dictionary key in Python?",
-            "options": ["Tuple", "String", "Integer", "List"],
-            "answer": 3
-        },
-        {
-            "id": 4,
-            "question": "What is the output?\n\nx = [1, 2, 3]\ny = x[:]\ny[0] = 99\nprint(x)",
-            "options": ["[99, 2, 3]", "[1, 2, 3]", "[99]", "Error"],
+            "question": "What is the output of print([1, 2, 3][::-1])?",
+            "options": ["[1, 2, 3]", "[3, 2, 1]", "[2, 1, 3]", "Error"],
             "answer": 1
         },
         {
+            "id": 4,
+            "question": "Which keyword is used to handle exceptions in Python?",
+            "options": ["catch", "error", "except", "handle"],
+            "answer": 2
+        },
+        {
             "id": 5,
-            "question": "What will be printed?\n\ndef test():\n    try:\n        return 10\n    finally:\n        return 20\n\nprint(test())",
-            "options": ["10", "20", "None", "Error"],
+            "question": "What is the output of len(set([1, 2, 2, 3, 3, 3]))?",
+            "options": ["6", "3", "4", "2"],
             "answer": 1
         },
         {
             "id": 6,
-            "question": "What is the output?\n\nnumbers = [1, 2, 3, 4, 5]\nresult = [n*n for n in numbers if n % 2 == 0]\nprint(result)",
-            "options": ["[1, 9, 25]", "[4, 16]", "[2, 4]", "[1, 4, 9, 16, 25]"],
-            "answer": 1
+            "question": "Which of the following is immutable in Python?",
+            "options": ["List", "Dictionary", "Set", "Tuple"],
+            "answer": 3
         },
         {
             "id": 7,
-            "question": "What happens when a Python generator is completely consumed?",
+            "question": "What is the output of print(10 % 3 * 2)?",
+            "options": ["2", "1", "4", "6"],
+            "answer": 0
+        },
+        {
+            "id": 8,
+            "question": "What does the len() function return?",
             "options": [
-                "It automatically resets",
-                "It raises StopIteration when requested again",
-                "It returns the first element again",
-                "It becomes a list"
+                "Memory size",
+                "Number of elements",
+                "Data type",
+                "Index of an element"
             ],
             "answer": 1
         },
         {
-            "id": 8,
-            "question": "What is the average-case time complexity of searching for a key in a Python dictionary?",
-            "options": ["O(n)", "O(log n)", "O(1)", "O(n log n)"],
+            "id": 9,
+            "question": "Which concept allows a function to call itself?",
+            "options": ["Iteration", "Inheritance", "Recursion", "Encapsulation"],
             "answer": 2
         },
         {
-            "id": 9,
-            "question": "What will be the output?\n\nx = [[1, 2], [3, 4]]\ny = x.copy()\ny[0][0] = 99\nprint(x[0][0])",
-            "options": ["1", "99", "None", "Error"],
-            "answer": 1
-        },
-        {
             "id": 10,
-            "question": "Which Python syntax allows a function to accept an arbitrary number of positional arguments?",
-            "options": ["**kwargs", "*args", "lambda", "yield"],
+            "question": "What is the output of print(bool([]))?",
+            "options": ["True", "False", "None", "Error"],
             "answer": 1
         }
     ],
@@ -90,62 +91,62 @@ QUIZZES = {
     "general": [
         {
             "id": 1,
-            "question": "A product's price is increased by 20% and then decreased by 20%. What is the net percentage change?",
-            "options": ["No change", "4% decrease", "4% increase", "2% decrease"],
+            "question": "A product costs ₹800 and is sold at a 15% profit. What is its selling price?",
+            "options": ["₹900", "₹920", "₹940", "₹960"],
             "answer": 1
         },
         {
             "id": 2,
-            "question": "A can complete a task in 12 days and B in 18 days. How many days will they take together?",
-            "options": ["6 days", "7.2 days", "8 days", "9 days"],
-            "answer": 1
+            "question": "The average of five numbers is 24. If one number is removed, the average of the remaining four is 20. What is the removed number?",
+            "options": ["30", "36", "40", "44"],
+            "answer": 2
         },
         {
             "id": 3,
-            "question": "A train 180 metres long crosses a pole in 9 seconds. What is its speed in km/h?",
-            "options": ["60", "72", "80", "90"],
+            "question": "A can complete a task in 12 days and B in 6 days. How many days will they take together?",
+            "options": ["3 days", "4 days", "5 days", "6 days"],
             "answer": 1
         },
         {
             "id": 4,
-            "question": "The average of 8 numbers is 24. If one number, 32, is removed, what is the new average?",
-            "options": ["22", "22.86", "23", "21.5"],
-            "answer": 1
+            "question": "Find the next number: 3, 8, 15, 24, 35, __",
+            "options": ["42", "46", "48", "50"],
+            "answer": 2
         },
         {
             "id": 5,
-            "question": "A bag contains 5 red and 3 blue balls. What is the probability of selecting two red balls consecutively without replacement?",
-            "options": ["5/16", "5/14", "10/21", "1/2"],
+            "question": "The ratio of boys to girls is 3:2. If there are 40 students, how many are girls?",
+            "options": ["12", "16", "20", "24"],
             "answer": 1
         },
         {
             "id": 6,
-            "question": "If the ratio of A:B is 3:5 and B:C is 10:7, what is A:B:C?",
-            "options": ["3:10:7", "6:10:7", "3:5:7", "6:5:7"],
-            "answer": 1
+            "question": "A car travels 150 km in 3 hours. What is its average speed?",
+            "options": ["40 km/h", "45 km/h", "50 km/h", "60 km/h"],
+            "answer": 2
         },
         {
             "id": 7,
-            "question": "Find the next number in the series: 3, 8, 15, 24, 35, ?",
-            "options": ["46", "48", "50", "52"],
-            "answer": 1
+            "question": "A number is increased by 20% and becomes 240. What was the original number?",
+            "options": ["180", "190", "200", "220"],
+            "answer": 2
         },
         {
             "id": 8,
-            "question": "A sum doubles itself in 8 years at simple interest. What is the annual rate of interest?",
-            "options": ["10%", "12.5%", "15%", "8%"],
-            "answer": 1
+            "question": "What is the probability of getting an even number when a fair die is rolled?",
+            "options": ["1/6", "1/3", "1/2", "2/3"],
+            "answer": 2
         },
         {
             "id": 9,
-            "question": "A person travels 60 km at 30 km/h and returns at 60 km/h. What is the average speed for the entire journey?",
-            "options": ["40 km/h", "45 km/h", "30 km/h", "50 km/h"],
-            "answer": 0
+            "question": "A train 120 metres long crosses a pole in 6 seconds. Find its speed.",
+            "options": ["60 km/h", "72 km/h", "80 km/h", "90 km/h"],
+            "answer": 1
         },
         {
             "id": 10,
-            "question": "If 6 workers complete a job in 15 days, how many days will 10 workers take at the same efficiency?",
-            "options": ["6 days", "9 days", "10 days", "12 days"],
+            "question": "If 8 workers complete a task in 15 days, how many days will 12 workers take at the same rate?",
+            "options": ["8 days", "10 days", "12 days", "15 days"],
             "answer": 1
         }
     ],
@@ -153,73 +154,73 @@ QUIZZES = {
     "technology": [
         {
             "id": 1,
-            "question": "What is the worst-case time complexity of binary search on a sorted array?",
-            "options": ["O(n)", "O(log n)", "O(n log n)", "O(1)"],
+            "question": "Which OOP concept allows a class to acquire properties of another class?",
+            "options": ["Polymorphism", "Inheritance", "Encapsulation", "Abstraction"],
             "answer": 1
         },
         {
             "id": 2,
-            "question": "Which data structure is generally used by BFS to traverse a graph?",
-            "options": ["Stack", "Queue", "Heap", "Binary Search Tree"],
-            "answer": 1
+            "question": "Which SQL command is used to retrieve data from a table?",
+            "options": ["UPDATE", "INSERT", "SELECT", "DELETE"],
+            "answer": 2
         },
         {
             "id": 3,
-            "question": "Which SQL query returns the second-highest distinct salary from an Employee table?",
-            "options": [
-                "SELECT MAX(salary) FROM Employee;",
-                "SELECT MAX(salary) FROM Employee WHERE salary < (SELECT MAX(salary) FROM Employee);",
-                "SELECT MIN(salary) FROM Employee;",
-                "SELECT salary FROM Employee LIMIT 2;"
-            ],
+            "question": "Which normal form removes partial dependency?",
+            "options": ["1NF", "2NF", "3NF", "BCNF"],
             "answer": 1
         },
         {
             "id": 4,
-            "question": "Which ACID property ensures that a transaction is completed entirely or not at all?",
-            "options": ["Consistency", "Isolation", "Atomicity", "Durability"],
-            "answer": 2
+            "question": "Which data structure is used in Breadth-First Search?",
+            "options": ["Stack", "Queue", "Tree", "Heap"],
+            "answer": 1
         },
         {
             "id": 5,
-            "question": "Which of the following is NOT one of the four necessary conditions for deadlock?",
-            "options": ["Mutual exclusion", "Hold and wait", "Circular wait", "Process synchronization"],
-            "answer": 3
+            "question": "What is the time complexity of binary search?",
+            "options": ["O(n)", "O(n²)", "O(log n)", "O(1)"],
+            "answer": 2
         },
         {
             "id": 6,
-            "question": "Which protocol provides reliable, connection-oriented data transmission?",
-            "options": ["UDP", "IP", "TCP", "ARP"],
+            "question": "Which protocol is commonly used to securely access websites?",
+            "options": ["HTTP", "FTP", "HTTPS", "SMTP"],
             "answer": 2
         },
         {
             "id": 7,
-            "question": "What is a common disadvantage of using database indexes extensively?",
-            "options": [
-                "They make SELECT queries impossible",
-                "They increase storage and can slow down INSERT, UPDATE and DELETE operations",
-                "They remove primary keys",
-                "They prevent database normalization"
-            ],
+            "question": "Which SQL key uniquely identifies each record in a table?",
+            "options": ["Foreign Key", "Primary Key", "Candidate Key", "Composite Key"],
             "answer": 1
         },
         {
             "id": 8,
-            "question": "Which normal form primarily eliminates transitive dependencies of non-key attributes?",
-            "options": ["1NF", "2NF", "3NF", "4NF"],
-            "answer": 2
-        },
-        {
-            "id": 9,
-            "question": "Which data structure is most directly associated with managing recursive function calls?",
-            "options": ["Queue", "Stack", "Graph", "Hash Table"],
+            "question": "What is the main purpose of an operating system?",
+            "options": [
+                "Design websites",
+                "Manage hardware and software resources",
+                "Compile every program",
+                "Store only user files"
+            ],
             "answer": 1
         },
         {
-            "id": 10,
-            "question": "What is the average-case search complexity of a hash table, assuming a good hash function and controlled load factor?",
-            "options": ["O(n)", "O(log n)", "O(1)", "O(n²)"],
+            "id": 9,
+            "question": "Which of the following is not an OOP principle?",
+            "options": ["Inheritance", "Encapsulation", "Compilation", "Polymorphism"],
             "answer": 2
+        },
+        {
+            "id": 10,
+            "question": "What is a deadlock in an operating system?",
+            "options": [
+                "A program running faster",
+                "Processes waiting indefinitely for resources",
+                "A system shutting down normally",
+                "A file being deleted"
+            ],
+            "answer": 1
         }
     ]
 }
