@@ -11,8 +11,11 @@ app.secret_key = os.environ.get(
     "quizmaster-change-this-secret-key"
 )
 
-DATABASE = "quizmaster.db"
-
+DATABASE = (
+    "/tmp/quizmaster.db"
+    if os.environ.get("VERCEL")
+    else "quizmaster.db"
+)
 
 # --------------------------------------------------
 # QUIZ QUESTIONS
